@@ -24,6 +24,30 @@
           "value": "该猜想询问，这个不动点中每一种有限长度的连续块，其在前缀中的经验分布是否收敛。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word is counted once per start and gives limiting ratio one. A word that never occurs has ratio zero on positive prefixes. Omitting the initial zero-length prefix leaves convergence unchanged.",
+        "correspondence": {
+          "conclusion": "Each fixed finite word has a real limiting occurrence ratio as the positive integer prefix length tends to infinity. The limiting number may depend on the word.",
+          "correspondence": "The seed and Boolean recurrence specify the source word uniquely. The finite range and pointwise test implement the count, and the natural atTop filter captures convergence along every positive prefix length.",
+          "definitions": "The substitution acts on consecutive disjoint pairs. The output for a pair consists of its two letters followed by the complement of the second letter. The count uses all possible starts and tests the entire word.",
+          "hypotheses": "The binary sequence starts with two zeros and satisfies all three components of the substitution at every natural index. The factor length and the binary factor are arbitrary.",
+          "reviewer": "site-review-jLDkIY4KMlOjS4k6AtXll7nyGWN3Gi55_6L6muosyfk",
+          "scope": "The registered target is the existence assertion. The neighboring comparison with the classical Thue–Morse word and the proposed specific frequency values carry separate mathematical content.",
+          "source_statement": "In the paragraph between Conjectures 3 and 4 on PDF page 6 of arXiv version one, Dekking and Keane explicitly conjecture existence of frequencies for all words."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for natural numbers, Booleans, finite sets, real arithmetic and filters. The cited TrureTuring theorem is background for the letter-one case.",
+        "domains": "Sequence indices, prefix lengths and word lengths are natural numbers. A word assigns a Boolean to every index strictly below its length. The ratio and its limit are real numbers.",
+        "evidence": {
+          "audit_sha256": "83ae42d048e061846f910e7ee3cff4e9e483ae71285e8fb571172072040be5cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a2cb43d32dc97cb005d90de51c720af0376cbbf9d10800830921cb298cb1fa9"
+        },
+        "nonvacuity": "The initial letters handle indices zero and one. At every later index the recurrence reads a strictly earlier letter, providing a unique infinite sequence satisfying the source assumptions.",
+        "preparer": "site-publication-1af5c0980b7bc9c691c4d151b4fa91db82cf20a9",
+        "reviewer": "site-review-jLDkIY4KMlOjS4k6AtXll7nyGWN3Gi55_6L6muosyfk",
+        "source_sha256": "300f9fa0535d544652f11c659f4c255f79c42b9179c1589e105ebe4fb26293f1",
+        "target_digest": "8f9db9c436bb9e1b05fd181ef6634f7ea70e9aef3aba880863d7d8245b2f427b"
+      },
       "source": {
         "authors": [
           "Michel Dekking",
@@ -35,7 +59,7 @@
         "revision": "1af5c0980b7bc9c691c4d151b4fa91db82cf20a9",
         "sha256": "300f9fa0535d544652f11c659f4c255f79c42b9179c1589e105ebe4fb26293f1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f9db9c436bb9e1b05fd181ef6634f7ea70e9aef3aba880863d7d8245b2f427b"
     }
   }
