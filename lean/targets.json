@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030844-F755-DekkingKeaneTwoBlockThueMorseFactorFrequenciesExist",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\kappa_{\\mathrm{TM}}$ be the two-block substitution in the first arXiv version of the paper.\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\nLet $x=x^{(00)}=x_0x_1\\cdots$ be its infinite fixed point beginning with $00$. The initial values are $x_0=x_1=0$, and for every $n\\ge 0$ its letters satisfy\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\nFor each $m\\ge 0$ and each word $w\\in\\{0,1\\}^{m}$, let $C_N(w)$ count the starting positions of occurrences wholly contained in the prefix of length $N$.\n$$C_N(w)=\\#\\bigl\\{\\,i\\in\\mathbb{N} \\bigm| i<N,\\ i+m\\le N,\\ (\\forall j\\in\\mathbb{N},\\ j<m\\implies x_{i+j}=w_j)\\,\\bigr\\}.$$\nDekking and Keane conjecture that for every such word the following real limit exists.\n$$\\lim_{N\\to\\infty}\\frac{C_N(w)}{N}.$$",
+          "title": "Dekking–Keane conjecture on factor frequencies in the Thue–Morse two-block fixed point",
+          "value": "The conjecture asks whether the empirical distributions of contiguous blocks converge at every finite block length in this fixed point."
+        },
+        "zh": {
+          "statement": "设 $\\kappa_{\\mathrm{TM}}$ 为论文 arXiv 第一版中的二字母块替换。\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\n令 $x=x^{(00)}=x_0x_1\\cdots$ 为该替换以 $00$ 开头的无限不动点。初值为 $x_0=x_1=0$，且对每个 $n\\ge 0$ 有\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\n对每个 $m\\ge 0$ 和每个词 $w\\in\\{0,1\\}^{m}$，令 $C_N(w)$ 为长度 $N$ 的前缀中完整出现 $w$ 的起点数。\n$$C_N(w)=\\#\\bigl\\{\\,i\\in\\mathbb{N} \\bigm| i<N,\\ i+m\\le N,\\ (\\forall j\\in\\mathbb{N},\\ j<m\\implies x_{i+j}=w_j)\\,\\bigr\\}.$$\nDekking 与 Keane 猜想，对每个这样的词，下列实数极限都存在。\n$$\\lim_{N\\to\\infty}\\frac{C_N(w)}{N}.$$",
+          "title": "Dekking–Keane 关于 Thue–Morse 二字母块替换不动点中所有因子频率存在的猜想",
+          "value": "该猜想询问，这个不动点中每一种有限长度的连续块，其在前缀中的经验分布是否收敛。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Dekking",
+          "Mike Keane"
+        ],
+        "locator": "Section 4 of the first arXiv version, PDF page 6, the sentence asserting existence of all word frequencies in the paragraph between Conjectures 3 and 4. The substitution and its fixed point are specified on PDF page 5.",
+        "path": "README.md",
+        "prior_credit": "Michel Dekking and Mike Keane conjectured existence of all word frequencies. TrureTuring proved their fourth conjecture on the limiting frequency of the letter one. 所有有限词的频率存在性由 Michel Dekking 与 Mike Keane 提出。TrureTuring 证明了两位作者关于字母一的极限频率的第四个猜想。",
+        "revision": "1af5c0980b7bc9c691c4d151b4fa91db82cf20a9",
+        "sha256": "300f9fa0535d544652f11c659f4c255f79c42b9179c1589e105ebe4fb26293f1"
+      },
+      "state": "preparing",
+      "target_digest": "8f9db9c436bb9e1b05fd181ef6634f7ea70e9aef3aba880863d7d8245b2f427b"
+    }
+  }
 }
