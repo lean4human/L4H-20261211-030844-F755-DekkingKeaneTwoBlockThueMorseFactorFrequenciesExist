@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first block is the image of the initial two zeros. Its third letter is one and its first two letters are the initial zeros.",
+      "clause": "two-block-substitution",
+      "conclusion": "The three equalities identify the first, second and third entries in each output block with the corresponding input letters or complement.",
+      "definitions": "The four images all take a pair to its first letter, its second letter, and the complement of its second letter.",
+      "dependencies": "This clause uses the pairwise action in Section 1 and the four literal images printed on PDF page 5 in Section 4.",
+      "hypotheses": "Read the input in successive disjoint pairs from position zero and write each output as a block of exactly three letters.",
+      "nonvacuity": "Every binary pair has one of the four listed images, so these equations impose a total substitution rule on the infinite word.",
+      "quantifiers": "The four table entries exhaust the pairs of Boolean letters, and the equations apply at every natural pair index.",
+      "scope_and_credit": "Michel Dekking and Mike Keane give this substitution in the first arXiv version on PDF page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At pair index zero, the first two equations repeat the initial positions. The third equation gives the letter at index two.",
+      "clause": "initial-values-and-recurrence",
+      "conclusion": "The implications put the claimed convergence under the fixed-point assumptions. The recurrence and seed determine the word in the paper.",
+      "definitions": "Boolean false denotes zero, true denotes one, and Boolean negation on the last output is the complement of a binary letter.",
+      "dependencies": "The seed, notation for the word, and all three equations appear together in Section 4 on PDF page 5.",
+      "hypotheses": "The two initial equations require the first and second letters to be zero, and the three conjoined equations impose the full recurrence.",
+      "nonvacuity": "For every output index at least two, the corresponding right-hand index is strictly smaller. Recursion therefore gives existence and uniqueness.",
+      "quantifiers": "The outer universal variable is a function from natural indices to Booleans. Each recurrence equation holds for every natural number.",
+      "scope_and_credit": "This is the fixed point with two initial zeros constructed and displayed by Dekking and Keane in the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one empty word at length zero. A word absent from the fixed point gives the constant zero ratio for positive prefix lengths.",
+      "clause": "all-finite-binary-words",
+      "conclusion": "The real number is existentially quantified after both word variables, permitting its value to depend on the individual word.",
+      "definitions": "The finite index set has exactly the offsets from zero up to but excluding the length. A Boolean at each offset represents a binary word.",
+      "dependencies": "Section 1 gives the binary alphabet and the monoid of finite words. The paragraph on PDF page 6 explicitly says all words.",
+      "hypotheses": "The fixed-point equations govern the ambient sequence. The queried word may be any binary word of the chosen length.",
+      "nonvacuity": "There are binary words at every natural length, including the empty word and both one-letter words.",
+      "quantifiers": "The length is universally quantified over natural numbers. For each length, every Boolean function on its finite index set is included.",
+      "scope_and_credit": "Dekking and Keane proposed the universal existence claim. A conjectured numerical value for a selected word adds a separate requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no eligible occurrence of a positive-length word in a shorter prefix. The empty word passes the endpoint and matching tests at every start.",
+      "clause": "occurrence-count",
+      "conclusion": "After filtering by the endpoint and letter conditions, the finite cardinality equals the occurrence count in the manuscript formula.",
+      "definitions": "The cardinality of the filtered natural range counts starting positions. The sum of the start and word length must lie at or before the end of the prefix.",
+      "dependencies": "PDF page 6 states the frequency conjecture in words. For fixed positive length, allowing starts near the right edge changes the count by at most the length minus one.",
+      "hypotheses": "Positions start at zero and the whole occurrence must lie inside the prefix. Distinct valid starts may have overlapping occurrences.",
+      "nonvacuity": "The word of length two consisting of two zeros has an occurrence starting at zero in the prefix of length two.",
+      "quantifiers": "The filter tests every start below the prefix length, and the letter equality must hold at each finite offset of the chosen word.",
+      "scope_and_credit": "The count makes the source notion of finite word frequency explicit. The right-edge convention gives the same limiting ratio for any fixed positive word length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at prefix length zero has no influence on the natural atTop filter. Positive prefix lengths have nonzero denominators.",
+      "clause": "real-prefix-limit",
+      "conclusion": "The formal assertion is that the real ratio converges. Its limit is allowed to vary with the word and is unspecified by this clause.",
+      "definitions": "The cardinality and prefix length are coerced to real numbers before division. The sequence of ratios converges to the neighborhood filter of the proposed real frequency.",
+      "dependencies": "The conjectural assertion appears on PDF page 6. Mathlib supplies real arithmetic, atTop on the naturals, and the neighborhood filter.",
+      "hypotheses": "Fix a sequence satisfying the source recurrence and fix an arbitrary finite word. The limit runs along natural prefix lengths.",
+      "nonvacuity": "The prefix lengths form an unbounded natural sequence. The paper constructs the sequence whose prefix counts enter the ratio.",
+      "quantifiers": "For each finite word there is a real limit. Convergence is along every natural prefix length tending to infinity.",
+      "scope_and_credit": "The statement follows the direction of the original existence conjecture. The specific limits proposed nearby are additional assertions by the same authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty prefix gives an empty range. For positive prefix lengths, the empty-word ratio equals one and the absent-word ratio equals zero.",
+      "clause": "prefix-and-empty-word-conventions",
+      "conclusion": "The count of the empty word equals the prefix length. The count of a word absent from the entire sequence is zero.",
+      "definitions": "The range lists candidate starts even when two occurrences overlap. For the empty word the finite offset set has no elements.",
+      "dependencies": "These conventions follow from the same finite range and tests as the manuscript counting formula and preserve its frequency interpretation.",
+      "hypotheses": "The definition counts starts inside the chosen prefix and works with the positive-prefix tail when interpreting the real limit.",
+      "nonvacuity": "The natural range is nonempty for positive prefix lengths, so the empty-word convention counts an actual position in every such prefix.",
+      "quantifiers": "Each prefix below consideration contains the starts from zero up to but excluding its length. The endpoint and matching tests apply to every such start.",
+      "scope_and_credit": "This clause records edge cases of the formal counting convention for the all-words conjecture proposed by Dekking and Keane.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a2cb43d32dc97cb005d90de51c720af0376cbbf9d10800830921cb298cb1fa9",
+  "repository": "lean4human/L4H-20261211-030844-F755-DekkingKeaneTwoBlockThueMorseFactorFrequenciesExist",
+  "reviewer_operation": "site-review-jLDkIY4KMlOjS4k6AtXll7nyGWN3Gi55_6L6muosyfk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the binary alphabet and nonoverlapping pair action in Section 1, and the version-one substitution table, fixed-point seed, recurrence and conjecture in Section 4. The manuscript and Lean represent the same unique sequence and quantify over every finite binary word. The prefix count and the real atTop limit express the conjectured existence, including the length-zero and absent-word cases. The neighboring comparison, explicit frequency values and numbered fourth conjecture carry separate requirements.",
+  "source_digest": "300f9fa0535d544652f11c659f4c255f79c42b9179c1589e105ebe4fb26293f1",
+  "target_id": "proposition"
+}

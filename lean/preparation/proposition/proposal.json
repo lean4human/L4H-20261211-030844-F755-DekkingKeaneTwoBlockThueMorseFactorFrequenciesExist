@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\kappa_{\\mathrm{TM}}$ be the two-block substitution in the first arXiv version of the paper.\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$",
+      "id": "two-block-substitution",
+      "lean_fragment": "      (∀ n : ℕ,\n        x (3 * n) = x (2 * n) ∧\n        x (3 * n + 1) = x (2 * n + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x=x^{(00)}=x_0x_1\\cdots$ be its infinite fixed point beginning with $00$. The initial values are $x_0=x_1=0$, and for every $n\\ge 0$ its letters satisfy\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$",
+      "id": "initial-values-and-recurrence",
+      "lean_fragment": "    ∀ (x : ℕ → Bool),\n      x 0 = false →\n      x 1 = false →\n      (∀ n : ℕ,\n        x (3 * n) = x (2 * n) ∧\n        x (3 * n + 1) = x (2 * n + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m\\ge 0$ and each word $w\\in\\{0,1\\}^{m}$, let $C_N(w)$ count the starting positions of occurrences wholly contained in the prefix of length $N$.",
+      "id": "all-finite-binary-words",
+      "lean_fragment": "        x (3 * n + 2) = !(x (2 * n + 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C_N(w)=\\#\\bigl\\{\\,i\\in\\mathbb{N} \\bigm| i<N,\\ i+m\\le N,\\ (\\forall j\\in\\mathbb{N},\\ j<m\\implies x_{i+j}=w_j)\\,\\bigr\\}.$$",
+      "id": "occurrence-count",
+      "lean_fragment": "        Filter.Tendsto\n          (fun N : ℕ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Dekking and Keane conjecture that for every such word the following real limit exists.\n$$\\lim_{N\\to\\infty}\\frac{C_N(w)}{N}.$$",
+      "id": "real-prefix-limit",
+      "lean_fragment": "        x (3 * n + 2) = !(x (2 * n + 1))) →\n      ∀ (m : ℕ) (w : Fin m → Bool), ∃ frequency : ℝ,\n        Filter.Tendsto\n          (fun N : ℕ =>\n            (((Finset.range N).filter (fun i =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positions are indexed from zero. The substitution acts on successive disjoint pairs starting at position zero. For counting occurrences, all starting positions in the prefix are eligible, and overlapping occurrences count separately. The limit runs over all positive integer prefix lengths $N$. A word that never occurs has frequency zero. The empty word contributes one occurrence per starting position, so $C_N(w)=N$ for that word.",
+      "id": "prefix-and-empty-word-conventions",
+      "lean_fragment": "      ∀ (m : ℕ) (w : Fin m → Bool), ∃ frequency : ℝ,\n        Filter.Tendsto\n          (fun N : ℕ =>\n            (((Finset.range N).filter (fun i =>",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1af5c0980b7bc9c691c4d151b4fa91db82cf20a9",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement describes the fixed point by its initial letters and recurrence. It counts overlapping occurrences that lie entirely within each prefix and asks for a real limit for every finite word.",
+      "credit": "Michel Dekking and Mike Keane proposed the existence conjecture in the first arXiv version of their paper. TrureTuring proved their separate fourth conjecture, which gives one half as the limiting frequency of the letter one.",
+      "motivation": "Dekking and Keane ask whether longer and longer prefixes of their two-block fixed point have a limiting frequency for each finite binary word. The question extends their study of individual letter frequencies to contiguous blocks of every length.",
+      "statement": "Let $\\kappa_{\\mathrm{TM}}$ be the two-block substitution in the first arXiv version of the paper.\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\nLet $x=x^{(00)}=x_0x_1\\cdots$ be its infinite fixed point beginning with $00$. The initial values are $x_0=x_1=0$, and for every $n\\ge 0$ its letters satisfy\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\nFor each $m\\ge 0$ and each word $w\\in\\{0,1\\}^{m}$, let $C_N(w)$ count the starting positions of occurrences wholly contained in the prefix of length $N$.\n$$C_N(w)=\\#\\bigl\\{\\,i\\in\\mathbb{N} \\bigm| i<N,\\ i+m\\le N,\\ (\\forall j\\in\\mathbb{N},\\ j<m\\implies x_{i+j}=w_j)\\,\\bigr\\}.$$\nDekking and Keane conjecture that for every such word the following real limit exists.\n$$\\lim_{N\\to\\infty}\\frac{C_N(w)}{N}.$$",
+      "title": "Dekking–Keane conjecture on factor frequencies in the Thue–Morse two-block fixed point"
+    },
+    "zh": {
+      "contribution": "形式化用初值和递推确定不动点，对完全落在前缀内的出现按起点计数，允许重叠，并断言每个有限词的比例都收敛到某个实数。",
+      "credit": "所有有限词的频率存在性由 Michel Dekking 与 Mike Keane 在论文的 arXiv 第一版提出。TrureTuring 证明了两位作者单独编号的第四个猜想，即字母一的极限频率为二分之一。",
+      "motivation": "Dekking 与 Keane 研究这个二字母块替换不动点的长前缀，猜想每个有限二元词的出现频率都趋于极限。这把单个字母的频率问题推广到任意长度的连续词。",
+      "statement": "设 $\\kappa_{\\mathrm{TM}}$ 为论文 arXiv 第一版中的二字母块替换。\n$$\\kappa_{\\mathrm{TM}}(00)=001,\\qquad \\kappa_{\\mathrm{TM}}(01)=010,\\qquad \\kappa_{\\mathrm{TM}}(10)=101,\\qquad \\kappa_{\\mathrm{TM}}(11)=110.$$\n令 $x=x^{(00)}=x_0x_1\\cdots$ 为该替换以 $00$ 开头的无限不动点。初值为 $x_0=x_1=0$，且对每个 $n\\ge 0$ 有\n$$x_{3n}=x_{2n},\\qquad x_{3n+1}=x_{2n+1},\\qquad x_{3n+2}=1-x_{2n+1}.$$\n对每个 $m\\ge 0$ 和每个词 $w\\in\\{0,1\\}^{m}$，令 $C_N(w)$ 为长度 $N$ 的前缀中完整出现 $w$ 的起点数。\n$$C_N(w)=\\#\\bigl\\{\\,i\\in\\mathbb{N} \\bigm| i<N,\\ i+m\\le N,\\ (\\forall j\\in\\mathbb{N},\\ j<m\\implies x_{i+j}=w_j)\\,\\bigr\\}.$$\nDekking 与 Keane 猜想，对每个这样的词，下列实数极限都存在。\n$$\\lim_{N\\to\\infty}\\frac{C_N(w)}{N}.$$",
+      "title": "Dekking–Keane 关于 Thue–Morse 二字母块替换不动点中所有因子频率存在的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030844-F755-DekkingKeaneTwoBlockThueMorseFactorFrequenciesExist",
+  "review_scope": {
+    "boundary_cases": "The empty word is counted once per start and gives limiting ratio one. A word that never occurs has ratio zero on positive prefixes. Omitting the initial zero-length prefix leaves convergence unchanged.",
+    "correspondence": {
+      "conclusion": "Each fixed finite word has a real limiting occurrence ratio as the positive integer prefix length tends to infinity. The limiting number may depend on the word.",
+      "correspondence": "The seed and Boolean recurrence specify the source word uniquely. The finite range and pointwise test implement the count, and the natural atTop filter captures convergence along every positive prefix length.",
+      "definitions": "The substitution acts on consecutive disjoint pairs. The output for a pair consists of its two letters followed by the complement of the second letter. The count uses all possible starts and tests the entire word.",
+      "hypotheses": "The binary sequence starts with two zeros and satisfies all three components of the substitution at every natural index. The factor length and the binary factor are arbitrary.",
+      "reviewer": "site-review-jLDkIY4KMlOjS4k6AtXll7nyGWN3Gi55_6L6muosyfk",
+      "scope": "The registered target is the existence assertion. The neighboring comparison with the classical Thue–Morse word and the proposed specific frequency values carry separate mathematical content.",
+      "source_statement": "In the paragraph between Conjectures 3 and 4 on PDF page 6 of arXiv version one, Dekking and Keane explicitly conjecture existence of frequencies for all words."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for natural numbers, Booleans, finite sets, real arithmetic and filters. The cited TrureTuring theorem is background for the letter-one case.",
+    "domains": "Sequence indices, prefix lengths and word lengths are natural numbers. A word assigns a Boolean to every index strictly below its length. The ratio and its limit are real numbers.",
+    "nonvacuity": "The initial letters handle indices zero and one. At every later index the recurrence reads a strictly earlier letter, providing a unique infinite sequence satisfying the source assumptions.",
+    "preparer": "site-publication-1af5c0980b7bc9c691c4d151b4fa91db82cf20a9",
+    "reviewer": "site-review-jLDkIY4KMlOjS4k6AtXll7nyGWN3Gi55_6L6muosyfk",
+    "source_sha256": "300f9fa0535d544652f11c659f4c255f79c42b9179c1589e105ebe4fb26293f1",
+    "target_digest": "8f9db9c436bb9e1b05fd181ef6634f7ea70e9aef3aba880863d7d8245b2f427b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Dekking",
+      "Mike Keane"
+    ],
+    "locator": "Section 4 of the first arXiv version, PDF page 6, the sentence asserting existence of all word frequencies in the paragraph between Conjectures 3 and 4. The substitution and its fixed point are specified on PDF page 5.",
+    "path": "README.md",
+    "prior_credit": "Michel Dekking and Mike Keane conjectured existence of all word frequencies. TrureTuring proved their fourth conjecture on the limiting frequency of the letter one. 所有有限词的频率存在性由 Michel Dekking 与 Mike Keane 提出。TrureTuring 证明了两位作者关于字母一的极限频率的第四个猜想。",
+    "revision": "1af5c0980b7bc9c691c4d151b4fa91db82cf20a9",
+    "sha256": "300f9fa0535d544652f11c659f4c255f79c42b9179c1589e105ebe4fb26293f1"
+  },
+  "source_digest": "300f9fa0535d544652f11c659f4c255f79c42b9179c1589e105ebe4fb26293f1",
+  "sources": {
+    "README.md": {
+      "sha256": "300f9fa0535d544652f11c659f4c255f79c42b9179c1589e105ebe4fb26293f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (x : ℕ → Bool),\n      x 0 = false →\n      x 1 = false →\n      (∀ n : ℕ,\n        x (3 * n) = x (2 * n) ∧\n        x (3 * n + 1) = x (2 * n + 1) ∧\n        x (3 * n + 2) = !(x (2 * n + 1))) →\n      ∀ (m : ℕ) (w : Fin m → Bool), ∃ frequency : ℝ,\n        Filter.Tendsto\n          (fun N : ℕ =>\n            (((Finset.range N).filter (fun i =>\n              i + m ≤ N ∧ ∀ j : Fin m, x (i + j.val) = w j)).card : ℝ) / (N : ℝ))\n          Filter.atTop (nhds frequency)\n",
+    "state": "preparing",
+    "target_digest": "8f9db9c436bb9e1b05fd181ef6634f7ea70e9aef3aba880863d7d8245b2f427b"
+  },
+  "target_id": "proposition"
+}
